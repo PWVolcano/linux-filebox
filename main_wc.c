@@ -11,8 +11,11 @@
 static int read_trimmed_line(char *buf, size_t size) {
     if (fgets(buf, (int)size, stdin) == NULL) return -1;
     if (strchr(buf, '\n') == NULL) {
-        for (int ch = 0; (ch = getchar()) != '\n' && ch != EOF;) {}
-        return -2;
+        int ch = feof(stdin) ? EOF : getchar();
+        if (ch != '\n' && ch != EOF) {
+            while ((ch = getchar()) != '\n' && ch != EOF) {}
+            return -2;
+        }
     }
     char *s = buf;
     while (*s == ' ' || *s == '\t') s++;
@@ -40,7 +43,7 @@ static int count_text_file(const char *path) {
     if (!S_ISREG(st.st_mode)) { printf("错误：\"%s\" 不是普通文本文件，无法执行统计\n", path); return 1; }
 
     int fd = open(path, O_RDONLY);
-    if (fd < 0) { printf("错误：当前用户无权限读取 \"%s\"\n", path); return 1; }
+    if (fd < 0) { printf(errno == EACCES ? "错误：当前用户无权限读取 \"%s\"\n" : "错误：无法打开文件 \"%s\"\n", path); return 1; }
 
     char buf[FB_IO_BUF_SIZE];
     long total_lines = 0, valid_lines = 0, total_words = 0, total_bytes = 0;
@@ -92,7 +95,7 @@ int run_wc_menu(void) {
 }
 
 int run_wc_cli(int argc, char *argv[]) {
-    if (argc != 1) { printf("参数错误！正确格式: ./filebox wc <文件路径>\n"); return 1; }
+    if (argc != 1) { printf("参数错误！正确格式: ./filebox wc <文件路径>\n"); print_cli_usage(); return 1; }
     return count_text_file(argv[0]);
 }
 
