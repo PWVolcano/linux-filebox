@@ -1,0 +1,18 @@
+# Build outputs
+filebox
+*.exe
+*.o
+*.out
+
+# Generated test fixtures & temporary export files
+demo_env/
+out_find.txt
+report.txt
+wc_report.txt
+find_result.txt
+*.log
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/

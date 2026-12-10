@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  ubuntu-check:
+    name: ubuntu-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile with GCC (C99 / POSIX)
+        run: gcc -Wall -Wextra -std=c99 main_wc.c ls_mod.c find_mod.c -o filebox
+      - name: Prepare standard demo_env fixtures
+        run: bash scripts/setup_demo_env.sh
+      - name: Smoke check CLI help
+        run: ./filebox --help
