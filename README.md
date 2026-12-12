@@ -14,8 +14,8 @@
 | --- | --- | --- | --- |
 | [#1 模块1：主控中文菜单、快捷命令分发与单文件文本统计](https://github.com/PWVolcano/linux-filebox/issues/1) | `main_wc.c`（126 行 / 有效 114 行） | `PWVolcano`（成员 A / 组长） | 已完成合入（[PR #5](https://github.com/PWVolcano/linux-filebox/pull/5)） · [任务书](docs/tasks/issue-1-main-wc.md) |
 | [#2 模块2：目录详情列表查看、权限时间格式化与汇总](https://github.com/PWVolcano/linux-filebox/issues/2) | `ls_mod.c`（172 行 / 有效 146 行） | `Sek1ro-oka`（成员 B） | 已完成合入（[PR #6](https://github.com/PWVolcano/linux-filebox/pull/6)） · [任务书](docs/tasks/issue-2-ls-mod.md) |
-| [#3 模块3：多层目录多条件递归搜索与结果导出归档](https://github.com/PWVolcano/linux-filebox/issues/3) | `find_mod.c`（323 行 / 有效 270 行） | `X-xu-X`（成员 C） | 已完成合入（[PR #7](https://github.com/PWVolcano/linux-filebox/pull/7)） · [任务书](docs/tasks/issue-3-find-mod.md) |
-| [#4 整包联调：WSL 全流程验收、个人报告截图采集与演示准备](https://github.com/PWVolcano/linux-filebox/issues/4) | 全仓 641 行（有效 541 行） | `PWVolcano`（全组协同） | [验收记录](docs/verification/issue-4.md) · [演示与报告指引](docs/demo/issue-4-demo-guide.md) |
+| [#3 模块3：多层目录多条件递归搜索与结果导出归档](https://github.com/PWVolcano/linux-filebox/issues/3) | `find_mod.c`（323 行 / 有效 271 行） | `X-xu-X`（成员 C） | 已完成合入（[PR #7](https://github.com/PWVolcano/linux-filebox/pull/7)） · [任务书](docs/tasks/issue-3-find-mod.md) |
+| [#4 整包联调：WSL 全流程验收、个人报告截图采集与演示准备](https://github.com/PWVolcano/linux-filebox/issues/4) | 全仓 641 行（有效 542 行） | `PWVolcano`（全组协同） | [验收记录](docs/verification/issue-4.md) · [演示与报告指引](docs/demo/issue-4-demo-guide.md) |
 
 ## 目录结构
 

@@ -16,8 +16,8 @@
 | `filebox.h` | 公共常量与跨模块函数声明 | 全组共用 | 基线 `ddbb39d` | 20 行 | 11 行 |
 | `main_wc.c` | 模块 1：双模式入口与单文件文本统计（[#1](https://github.com/PWVolcano/linux-filebox/issues/1)） | `PWVolcano`（成员 A / 组长） | [PR #5](https://github.com/PWVolcano/linux-filebox/pull/5) / `ed90213` | 126 行 | 114 行 |
 | `ls_mod.c` | 模块 2：目录详情列表、权限时间格式化与汇总（[#2](https://github.com/PWVolcano/linux-filebox/issues/2)） | `Sek1ro-oka`（成员 B） | [PR #6](https://github.com/PWVolcano/linux-filebox/pull/6) / `a109bf9` | 172 行 | 146 行 |
-| `find_mod.c` | 模块 3：多层目录多条件搜索与结果导出（[#3](https://github.com/PWVolcano/linux-filebox/issues/3)） | `X-xu-X`（成员 C） | [PR #7](https://github.com/PWVolcano/linux-filebox/pull/7) / `f45b587` | 323 行 | 270 行 |
-| **合计** | **整包源程序** | **三人小组** | `main @ f45b587` | **641 行** | **541 行** |
+| `find_mod.c` | 模块 3：多层目录多条件搜索与结果导出（[#3](https://github.com/PWVolcano/linux-filebox/issues/3)） | `X-xu-X`（成员 C） | [PR #7](https://github.com/PWVolcano/linux-filebox/pull/7) / `f45b587` | 323 行 | 271 行 |
+| **合计** | **整包源程序** | **三人小组** | `main @ f45b587` | **641 行** | **542 行** |
 
 ---
 

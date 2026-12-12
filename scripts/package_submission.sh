@@ -3,7 +3,12 @@ set -euo pipefail
 
 # 用法: bash scripts/package_submission.sh [存放三份个人报告.docx的目录，默认为当前目录]
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-REPORT_DIR="${1:-${ROOT_DIR}}"
+RAW_REPORT_DIR="${1:-${ROOT_DIR}}"
+if [ ! -d "${RAW_REPORT_DIR}" ]; then
+    echo "错误：报告目录不存在 -> ${RAW_REPORT_DIR}" >&2
+    exit 1
+fi
+REPORT_DIR="$(cd "${RAW_REPORT_DIR}" && pwd)"
 OUT_ZIP="${ROOT_DIR}/filebox-os实习材料.zip"
 STAGE_DIR="$(mktemp -d /tmp/filebox_pkg.XXXXXX)"
 
@@ -23,9 +28,8 @@ for src in filebox.h main_wc.c ls_mod.c find_mod.c; do
     cp "${ROOT_DIR}/${src}" "${STAGE_DIR}/"
 done
 
-BIN_CHECK="$(mktemp /tmp/filebox_pkg_bin.XXXXXX)"
-gcc -Wall -Wextra -Werror -std=c99 "${STAGE_DIR}/main_wc.c" "${STAGE_DIR}/ls_mod.c" "${STAGE_DIR}/find_mod.c" -o "${BIN_CHECK}"
-rm -f "${BIN_CHECK}"
+gcc -Wall -Wextra -Werror -std=c99 "${STAGE_DIR}/main_wc.c" "${STAGE_DIR}/ls_mod.c" "${STAGE_DIR}/find_mod.c" -o "${STAGE_DIR}/filebox_check"
+rm -f "${STAGE_DIR}/filebox_check"
 
 echo "[2/4] 收集个人实习报告 (班级_学号_学生姓名.docx)..."
 shopt -s nullglob

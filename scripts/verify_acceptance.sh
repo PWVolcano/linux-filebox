@@ -91,15 +91,20 @@ assert_contains "${OUT_ERR}" "大小范围无效：最小值须 >= 0，最大值
 assert_contains "${OUT_ERR}" "导出失败：无法创建或写入文件 \"/nonexistent_dir_xyz/out.txt\"" "F06 export failure"
 assert_contains "${OUT_ERR}" "已退出 Linux 多功能文件工具箱。" "F06 clean exit"
 
+chmod 755 "${PERM_DIR}"
+mkdir -p "${PERM_DIR}/sub_locked" "${PERM_DIR}/sub_open"
+printf 'hello\n' > "${PERM_DIR}/locked.txt"
+printf 'ok\n' > "${PERM_DIR}/sub_open/ok.txt"
+chmod 000 "${PERM_DIR}/locked.txt" "${PERM_DIR}/sub_locked"
 if [ "$(id -u)" -eq 0 ] && id nobody >/dev/null 2>&1; then
-    chmod 755 "${PERM_DIR}"
-    mkdir -p "${PERM_DIR}/sub_locked" "${PERM_DIR}/sub_open"
-    printf 'hello\n' > "${PERM_DIR}/locked.txt"
-    printf 'ok\n' > "${PERM_DIR}/sub_open/ok.txt"
-    chmod 000 "${PERM_DIR}/locked.txt" "${PERM_DIR}/sub_locked"
     OUT_PERM_WC="$(su -s /bin/sh nobody -c "${BIN_TMP} wc ${PERM_DIR}/locked.txt" || true)"
-    assert_contains "${OUT_PERM_WC}" "错误：当前用户无权限读取" "F06 EACCES wc"
     OUT_PERM_FIND="$(su -s /bin/sh nobody -c "${BIN_TMP} find ${PERM_DIR} .txt" || true)"
+elif [ "$(id -u)" -ne 0 ]; then
+    OUT_PERM_WC="$("${BIN_TMP}" wc "${PERM_DIR}/locked.txt" || true)"
+    OUT_PERM_FIND="$("${BIN_TMP}" find "${PERM_DIR}" .txt || true)"
+fi
+if [ -n "${OUT_PERM_WC:-}" ]; then
+    assert_contains "${OUT_PERM_WC}" "错误：当前用户无权限读取" "F06 EACCES wc"
     assert_contains "${OUT_PERM_FIND}" "[跳过] 无权限访问目录：${PERM_DIR}/sub_locked" "F06 EACCES find skip"
 fi
 
